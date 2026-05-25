@@ -1,5 +1,7 @@
 from datetime import datetime
 import pytest
+import os
+from dotenv import load_dotenv
 
 # Словарь для хранения последних запросов
 _last_responses = {}
@@ -20,3 +22,11 @@ def log_teardown(request):
     # Если ключ существовал, удаляем его
     if 'current_test' in _last_responses:
         del _last_responses['current_test']
+
+@pytest.fixture(scope='session', autouse=True)
+def load_env():
+    load_dotenv()
+
+@pytest.fixture(scope='session')
+def header_auth():
+    yield {"x-api-key": os.getenv("REQRES_TOKEN")}
