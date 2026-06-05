@@ -15,7 +15,7 @@
 ---
 ### Быстрый старт
 #### Запуск тестов в Jenkins
-1. Открыть [джобу в Jenkins](https://jenkins.autotests.cloud/job/steam_store_ui_test/)
+1. Открыть [джобу в Jenkins](https://jenkins.autotests.cloud/job/test_reqres_api/)
 
 2. Нажать "**Build with Parameters**".
 ![джоба](img/jenkins/build.png)
